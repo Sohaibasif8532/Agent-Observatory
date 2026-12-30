@@ -1,10 +1,12 @@
 # Agent Observatory
 
+[**Launch the interactive replay ↗**](https://agent-observatory-sohaib.vercel.app/) · [Full dashboard](docs/failure.webp) · [Recovery trace](docs/recovery.webp)
+
 **How does a $40 refund turn into $800?** An agent trusts a CRM note that says $400. The first refund succeeds, but its response times out. The retry posts another $400.
 
 This deterministic browser lab lets you change one safeguard at a time and compare the resulting decision traces. All requests, tool calls and ledger entries are simulated. No live model, payment service or API key is involved.
 
-![Replay with all safeguards disabled, showing two postings and $760 in excess](docs/failure.webp)
+![Simulated replay through failure, containment and recovery](docs/replay.gif)
 
 ## Reproduce the incident
 
