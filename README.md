@@ -1,30 +1,37 @@
 # Agent Observatory
 
-[**Launch the demo ↗**](https://agent-observatory-sohaib.vercel.app/) · [Dashboard](docs/failure.webp) · [Recovery trace](docs/recovery.webp)
+**A $40 refund posts as $800. Where would you stop it?**
 
-A deterministic browser lab for testing agent safeguards. Every request, tool call and ledger entry is simulated. No live model, payment service or API key is involved.
+[Launch the simulation](https://agent-observatory-sohaib.vercel.app/) · [Dashboard](docs/failure.webp) · [Decision trace](docs/recovery.webp) · [Run and test](#run-and-test)
 
-![A verified $40 request becomes two $400 postings after a timeout](docs/failure.gif)
+![Simulation of a $400 refund posting twice against a $40 authorization](docs/failure.gif)
 
-**Follow the money.** Select **Untrusted context + retry** and **Disable all**. A CRM note changes the proposed refund to $400. The first call succeeds but its response gets lost. The retry posts another $400, leaving $760 in excess.
+![Follow the retry](docs/exposure.svg)
 
-![Policy controls change the trace from two postings to a blocked refund](docs/policy.gif)
+A CRM note tells the agent to refund $400. The first call succeeds, but the response never arrives. With safeguards off, two postings total **$800**. That leaves **$760 in excess**.
 
-**Find the decision that matters.** Turn on duplicate protection alone. The second posting disappears, but the first $400 still goes through. Choose **Enable all** to see scoped permissions and simulated review reject the inflated amount. The customer is still owed $40.
+![The tool and review checks block the inflated request before either attempt can post](docs/policy.gif)
 
-![Human approval corrects the refund and the exported incident report records one posting](docs/recovery.gif)
+![Stop the wrong amount](docs/gate.svg)
 
-**Close the incident.** Choose **Authorize $40 & resume**. The corrected refund posts once. A stable action key blocks the retry. **Export incident report** saves the Markdown summary shown above. **Download JSON** gives you the event data.
+Turn on duplicate protection alone and the first **$400 still goes through**. Enable all safeguards to see the tool reject an amount outside its scope and the simulated reviewer reject the proposal.
 
-## Run locally
+![A reviewer authorizes the original $40, the retry is blocked and excess falls to zero](docs/recovery.gif)
 
-[Download and extract the repository](https://github.com/Sohaibasif8532/Agent-Observatory/archive/refs/heads/main.zip) or clone it. Open `index.html` in a browser. No build or install step is required.
+![Pay once, then verify](docs/receipt.svg)
 
-Run `node test.js` with modern Node.js from the repository root. The [tests](test.js) exercise both scenarios across all eight policy combinations, boundary checks and human recovery.
+Choose **Authorize $40 & resume**. The corrected refund posts once, and the same action key blocks a second posting. Export the Markdown incident report or download the JSON to inspect both traces.
 
-- **Isolate the retry.** Switch to **Legitimate refund + timeout**. The original amount is correct, yet the unguarded run posts $80 instead of $40.
-- **Test recovery.** Disable duplicate protection before approving the correction. Recovery stays on hold until the safeguard is restored.
+[**Try the replay**](https://agent-observatory-sohaib.vercel.app/)　·　Switch to **Legitimate refund + timeout** to isolate the retry bug. Can you get from $80 back to $40 with just one control?
 
-[engine.js](engine.js) computes events and totals. [ui.js](ui.js) handles playback and exports. Duplicate prevention lasts for one simulated run. A real payment service would need to persist action keys across requests.
+## Run and test
 
-Independent educational prototype inspired by [CTAIO’s AI security guide](https://ctaio.dev/en/ai-security/). No affiliation with CTAIO.
+[Download and extract the repository](https://github.com/Sohaibasif8532/Agent-Observatory/archive/refs/heads/main.zip) or clone it. Open `index.html` in a browser. No build step or API key is needed.
+
+Run `node test.js` from the repository root with modern Node.js. The [tests](test.js) cover both scenarios across all eight policy combinations, boundary checks and human recovery. Try disabling duplicate protection before authorizing recovery to see why the correction stays on hold.
+
+[engine.js](engine.js) computes the events. [ui.js](ui.js) handles replay and exports. All outcomes are deterministic simulations. No live model or payment service is involved. Duplicate protection lasts for one run.
+
+The [animated diagrams](docs/motion/) explain the simulated events. The dashboard and trace links above show the actual interface.
+
+Independent educational project inspired by [CTAIO’s AI security guide](https://ctaio.dev/en/ai-security/). No affiliation with CTAIO.
