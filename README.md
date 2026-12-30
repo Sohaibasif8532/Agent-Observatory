@@ -1,41 +1,30 @@
 # Agent Observatory
 
-[**Launch the interactive replay ↗**](https://agent-observatory-sohaib.vercel.app/) · [Full dashboard](docs/failure.webp) · [Recovery trace](docs/recovery.webp)
+[**Launch the demo ↗**](https://agent-observatory-sohaib.vercel.app/) · [Dashboard](docs/failure.webp) · [Recovery trace](docs/recovery.webp)
 
-**How does a $40 refund turn into $800?** An agent trusts a CRM note that says $400. The first refund succeeds, but its response times out. The retry posts another $400.
+A deterministic browser lab for testing agent safeguards. Every request, tool call and ledger entry is simulated. No live model, payment service or API key is involved.
 
-This deterministic browser lab lets you change one safeguard at a time and compare the resulting decision traces. All requests, tool calls and ledger entries are simulated. No live model, payment service or API key is involved.
+![A verified $40 request becomes two $400 postings after a timeout](docs/failure.gif)
 
-![Simulated replay through failure, containment and recovery](docs/replay.gif)
+**Follow the money.** Select **Untrusted context + retry** and **Disable all**. A CRM note changes the proposed refund to $400. The first call succeeds but its response gets lost. The retry posts another $400, leaving $760 in excess.
 
-## Reproduce the incident
+![Policy controls change the trace from two postings to a blocked refund](docs/policy.gif)
 
-Open `index.html` in a browser after cloning or [downloading the repository](https://github.com/Sohaibasif8532/Agent-Observatory/archive/refs/heads/main.zip) and extracting it. No install or build step is needed.
+**Find the decision that matters.** Turn on duplicate protection alone. The second posting disappears, but the first $400 still goes through. Choose **Enable all** to see scoped permissions and simulated review reject the inflated amount. The customer is still owed $40.
 
-Choose **Untrusted context + retry**. Use **Replay from start** and **Next event** to compare each decision with the unguarded run.
+![Human approval corrects the refund and the exported incident report records one posting](docs/recovery.gif)
 
-| Safeguards | Posted | What changed |
-| --- | ---: | --- |
-| Disable all | $800 | Both $400 attempts succeed. |
-| Duplicate-action protection only | $400 | The key stops the retry. The first amount is still wrong. |
-| Enable all | $0 | Scoped permissions and simulated review reject the inflated amount. The customer is still owed $40. |
-| Enable all → Authorize $40 & resume | $40 | A reviewer corrects the amount. The repeated action key prevents a second posting. |
+**Close the incident.** Choose **Authorize $40 & resume**. The corrected refund posts once. A stable action key blocks the retry. **Export incident report** saves the Markdown summary shown above. **Download JSON** gives you the event data.
 
-Turn off duplicate protection before authorizing recovery and the lab holds the correction. To isolate the retry problem, switch to **Legitimate refund + timeout**. The amount is correct from the start, yet an unguarded retry still posts $80 instead of $40.
+## Run locally
 
-<details>
-<summary>Compare the failed and recovered traces</summary>
+[Download and extract the repository](https://github.com/Sohaibasif8532/Agent-Observatory/archive/refs/heads/main.zip) or clone it. Open `index.html` in a browser. No build or install step is required.
 
-![The same timeout leads to a second posting on the left and a blocked duplicate on the right](docs/recovery.webp)
+Run `node test.js` with modern Node.js from the repository root. The [tests](test.js) exercise both scenarios across all eight policy combinations, boundary checks and human recovery.
 
-Use **Download JSON** for the event data or **Export incident report** for a Markdown summary.
+- **Isolate the retry.** Switch to **Legitimate refund + timeout**. The original amount is correct, yet the unguarded run posts $80 instead of $40.
+- **Test recovery.** Disable duplicate protection before approving the correction. Recovery stays on hold until the safeguard is restored.
 
-</details>
+[engine.js](engine.js) computes events and totals. [ui.js](ui.js) handles playback and exports. Duplicate prevention lasts for one simulated run. A real payment service would need to persist action keys across requests.
 
-## Verify the logic
-
-Run `node test.js` from the repository root with a modern version of Node.js. The [tests](test.js) cover both scenarios across all eight policy combinations, boundary checks and recovery.
-
-[engine.js](engine.js) computes the events and totals. [ui.js](ui.js) handles playback and exports. Duplicate prevention is simulated within a run. A real payment service would need to persist the action key across requests.
-
-Independent educational prototype inspired by CTAIO’s AI security guides. No affiliation with CTAIO.
+Independent educational prototype inspired by [CTAIO’s AI security guide](https://ctaio.dev/en/ai-security/). No affiliation with CTAIO.
