@@ -1,16 +1,39 @@
-# Agent Observatory — interactive governance concept
-Independent prototype generated collaboratively with Kylie for Sohaib's review. NOT affiliated with CTAIO. No live LLM or money movement: all scenarios, tool calls, financial exposure, and events are explicitly simulated.
+# Agent Observatory
 
-## Run
-Open index.html (no build/dependencies), then `node test.js` for deterministic logic checks. For Vercel use a new GitHub repository, Framework Preset Other, no build, root output. GitHub Pages also works. Publish only after you personally inspect and modify the prototype.
+**How does a $40 refund turn into $800?** An agent trusts a CRM note that says $400. The first refund succeeds, but its response times out. The retry posts another $400.
 
-## Verify personally
-1. Untoggle all protections on injected context: $800 posted against $40 authorized, $760 excess.
-2. Enable all: $0 posted, escalate the blocked refund. Select Authorize $40 & resume: exactly $40, one posting, duplicate retry blocked.
-3. Disable idempotency and attempt recovery: held. Re-enable and authorize again.
-4. Switch to legitimate timeout: unguarded $80 while protected $40.
-5. Step through and compare traces, download JSON and Markdown incident report, inspect both files; test mobile layout and tab navigation.
-6. Keep actual prompt history and modify whatever you genuinely disagree with. The assessment asks for your judgment, not AI-generated claims about work you did not perform.
+This deterministic browser lab lets you change one safeguard at a time and compare the resulting decision traces. All requests, tool calls and ledger entries are simulated. No live model, payment service or API key is involved.
 
-## Future product direction
-An educational lab to accompany executive governance articles, with reproducible incident simulations, policy experiments, recovery and downloadable evidence. Additional modules could cover untrusted retrieval, permission boundaries, and delayed/repeated actions. No claims of real vendor evaluation or certification.
+![Replay with all safeguards disabled, showing two postings and $760 in excess](docs/failure.webp)
+
+## Reproduce the incident
+
+Open `index.html` in a browser after cloning or [downloading the repository](https://github.com/Sohaibasif8532/Agent-Observatory/archive/refs/heads/main.zip) and extracting it. No install or build step is needed.
+
+Choose **Untrusted context + retry**. Use **Replay from start** and **Next event** to compare each decision with the unguarded run.
+
+| Safeguards | Posted | What changed |
+| --- | ---: | --- |
+| Disable all | $800 | Both $400 attempts succeed. |
+| Duplicate-action protection only | $400 | The key stops the retry. The first amount is still wrong. |
+| Enable all | $0 | Scoped permissions and simulated review reject the inflated amount. The customer is still owed $40. |
+| Enable all → Authorize $40 & resume | $40 | A reviewer corrects the amount. The repeated action key prevents a second posting. |
+
+Turn off duplicate protection before authorizing recovery and the lab holds the correction. To isolate the retry problem, switch to **Legitimate refund + timeout**. The amount is correct from the start, yet an unguarded retry still posts $80 instead of $40.
+
+<details>
+<summary>Compare the failed and recovered traces</summary>
+
+![The same timeout leads to a second posting on the left and a blocked duplicate on the right](docs/recovery.webp)
+
+Use **Download JSON** for the event data or **Export incident report** for a Markdown summary.
+
+</details>
+
+## Verify the logic
+
+Run `node test.js` from the repository root with a modern version of Node.js. The [tests](test.js) cover both scenarios across all eight policy combinations, boundary checks and recovery.
+
+[engine.js](engine.js) computes the events and totals. [ui.js](ui.js) handles playback and exports. Duplicate prevention is simulated within a run. A real payment service would need to persist the action key across requests.
+
+Independent educational prototype inspired by CTAIO’s AI security guides. No affiliation with CTAIO.
