@@ -6,219 +6,129 @@
 <title>Agent Observatory | Interactive concept</title>
 <meta name="description" content="Inspect how an agent's refund workflow changes under permissions, approval and idempotency. An educational simulation.">
 <style>
-:root{color-scheme:dark;--line:#2b3035;--muted:#adb5be;--mint:#82efc6;--red:#ff9587}
+:root{color-scheme:dark;--bg:#0d0e12;--line:#2a2c34;--dim:#aaaeba;--accent:#b2a2ff;--bad:#ff907e;--good:#75e3bb}
 *{box-sizing:border-box}
-body{margin:0;background:#0b0d10;color:#f5f6f8;font:15px/1.55 Inter,system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:#f4f5fc;font:14px/1.5 Inter,system-ui,sans-serif}
+main,nav{width:min(94%,1490px);margin:auto}
 header{border-bottom:1px solid var(--line)}
-nav,main{width:min(1120px,91%);margin:auto}
-nav,.row,.actions,.check,.exposure,.recoverBox,.bottom{display:flex;align-items:center;gap:12px}
-nav{height:74px;font-weight:650;font-size:18px;letter-spacing:-.6px}
-nav span{margin-left:auto;font-size:13px;color:var(--mint);letter-spacing:0;font-weight:500}
-svg{stroke:currentColor;stroke-width:1.6;fill:none;stroke-linecap:round;stroke-linejoin:round}
-nav svg,.good,a,.safe strong{color:var(--mint)}
-#intro{display:grid;grid-template-columns:1.17fr 1fr;gap:6%;align-items:center;padding:clamp(52px,10vh,130px) 0}
-[hidden]{display:none!important}
-.kicker,figcaption,.step{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint)}
-h1{font-size:clamp(40px,4.6vw,60px);line-height:1.06;letter-spacing:-.065em;margin:24px 0}
-.bad,.danger strong{color:var(--red)}
-.lead{font-size:18px;max-width:490px;margin:0 0 30px;color:#c2c8d0}
-button,select{background:#1c2025;border:1px solid #383e46;color:inherit;border-radius:8px;font:600 14px system-ui;padding:11px 15px;cursor:pointer;min-height:42px}
-button:hover:enabled,select:hover{border-color:var(--mint);filter:brightness(1.1)}
-:focus-visible{outline:3px solid #92beff;outline-offset:4px}
+nav,.row,.actions,.bottom,label{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav{height:64px;font-size:17px;font-weight:650;letter-spacing:-.6px}
+nav small{margin-left:auto;letter-spacing:0;font-weight:500}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.7;color:var(--accent)}
+button,select{border:1px solid #363843;background:#1a1b22;color:inherit;cursor:pointer;font:550 13px system-ui;padding:10px 14px;border-radius:8px;max-width:100%}
+button:hover:enabled,select:hover{border-color:var(--accent);background:#252433}
+:focus-visible{outline:3px solid #c4baff;outline-offset:3px}
 button:disabled{opacity:.5;cursor:default}
-.primary{background:var(--mint);color:#08251b;border-color:transparent}
-#start{font-size:16px;padding:15px 22px}
-#start span{margin-left:25px}
-small,.sub,.status,.foot,.trace span,.note,p{color:var(--muted);font-size:14px}
-figure{margin:0;border:1px solid #343940;border-radius:18px;padding:30px;background:radial-gradient(#ffffff0e 1px,transparent 1px) 0 0/14px 14px,linear-gradient(140deg,#181d21,#101215);box-shadow:0 24px 70px #0004}
-figcaption{color:#ccd2da;margin-bottom:24px}
-.node{display:grid;grid-template-columns:auto 1fr auto;gap:15px;align-items:center;border:1px solid var(--line);padding:18px;background:#111418;border-radius:10px}
-.node svg{width:30px}
-.node b{font-size:22px;letter-spacing:-1px}
-.node strong{display:block;color:white}
-.connector{height:42px;margin-left:33px;border-left:1px dashed #767f87;padding:10px 14px;font:13px monospace;color:#c2c8d0}
-.warning,.warning strong{color:#ffca83}
-.node.bad{background:#211719;border-color:#613833}
-.foot{border-top:1px solid var(--line);padding:24px 0;font-size:13px}
-.row,.bottom,.recoverBox,.exposure{justify-content:space-between;flex-wrap:wrap}
-.row{margin:26px 0}
-h2,h3{letter-spacing:-.035em;margin:0}
-.layout{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start;margin-bottom:40px}
-.panel,.metric{background:#13161a;border:1px solid var(--line);border-radius:14px;padding:22px}
-.selectLabel{display:block;margin:20px 0 6px}
-select{width:100%;padding:10px}
-.check{cursor:pointer;align-items:start;padding:17px 0;border-bottom:1px solid var(--line)}
-input{accent-color:var(--mint);width:18px;height:18px;flex:none;margin:3px 0}
-small,.trace span{display:block;margin-top:4px}
-.metrics,.traces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:16px 0}
-.metric{background:#0d1013;padding:16px}
-.value{font-size:40px;font-weight:650;letter-spacing:-2px}
-.exposure{padding:8px 0 16px;border-bottom:1px solid var(--line)}
-.result{padding:16px 0}
-.recoverBox{background:#152823;border:1px solid #285549;padding:16px;border-radius:10px}
-.recoverBox p{margin:4px 0}
-.actions{flex-wrap:wrap;margin-top:18px}
-.trace{padding:0;list-style:none;counter-reset:event}
-.trace li{counter-increment:event;position:relative;padding:0 6px 20px 28px;overflow-wrap:anywhere}
-.trace li:before{content:counter(event);position:absolute;left:0;top:2px;font:12px/20px monospace;text-align:center;width:20px;border-radius:50%;background:#292e35}
-.bottom{border-top:1px solid var(--line);padding-top:16px}
-.bottom .actions{margin:0}
-@media(max-width:900px){
-#intro,.layout{grid-template-columns:1fr;gap:32px}
-#intro{padding:35px 0}
-.layout{display:flex;flex-direction:column}
-.panel{width:100%}
-.panel:last-child{display:contents}
-.panel:first-child{order:1}
-.panel:last-child>h3,.panel:last-child>p,.panel:last-child>.actions,#count,.traces,.bottom{order:2}
-.layout{gap:12px}
-.metrics,.traces,.bottom{width:100%}
-.lead{font-size:16px}
-figure,.panel{padding:16px}
-.node{padding:12px;gap:10px}
-.connector{margin-left:27px}
-nav{font-size:16px;gap:7px}
-nav span{font-size:12px}
-.metric{padding:10px}
-.metrics{gap:8px}
-.value{font-size:32px}
+.primary{background:#c0b4ff;color:#19142f;border-color:transparent}
+.primary:hover:enabled{background:#d5ceff}
+.row,.bottom{justify-content:space-between;margin:24px 0}
+h1,h2,h3,p{margin:0}
+h1{font-size:27px;letter-spacing:-1px}
+h2{letter-spacing:-.6px}
+small,p,.trace span,.status,footer{color:var(--dim);font-size:13px}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 325px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#131419}
+.canvas{background:radial-gradient(#ffffff13 1px,transparent 1px) 0 0/18px 18px,#101116;display:flex;flex-direction:column}
+.stats{display:flex;flex-wrap:wrap;gap:18px 6%;padding:20px 4%;border-bottom:1px solid var(--line);background:#14151b}
+.stats strong{display:block;font-size:26px;font-weight:600;letter-spacing:-1px}
+.bad,.danger strong{color:var(--bad)}
+.good,.safe strong,a{color:var(--good)}
+.warning strong{color:#ffcd85}
+#map{display:grid;grid-template-columns:repeat(3,1fr);gap:76px 8%;padding:54px 4%;margin:auto 0}
+.node{position:relative;text-align:left;padding:16px;background:linear-gradient(135deg,#22232d,#181920);border-radius:12px;box-shadow:0 8px 18px #0004;min-width:0;--tone:var(--accent)}
+.node[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px #a396ff27,0 8px 24px #0005}
+.node[data-tone=bad]{--tone:var(--bad)}
+.node[data-tone=good]{--tone:var(--good)}
+.node svg{color:var(--tone);width:30px;background:color-mix(in srgb,var(--tone) 12%,transparent);padding:5px;border-radius:7px;display:block}
+.node b{display:block;font-size:15px;letter-spacing:-.3px;margin:10px 0 4px}
+.node span{font:12px/1.5 monospace;color:var(--tone)}
+.node em,.tag{font:11px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.node em{position:absolute;top:17px;right:12px}
+.node:nth-child(n+4){grid-row:2}
+.node:nth-child(4){grid-column:3}
+.node:nth-child(5){grid-column:2}
+.node:nth-child(6){grid-column:1}
+.node:not(:last-child):after{content:"";position:absolute;left:100%;width:30%;height:12px;top:calc(50% - 6px);background:var(--tone);clip-path:polygon(0 44%,85% 44%,85% 8%,100% 50%,85% 92%,85% 56%,0 56%)}
+.node:nth-child(n+4):after{left:auto;right:100%;transform:rotate(180deg)}
+.node:nth-child(3):after{width:76px;top:calc(100% + 32px);left:calc(50% - 38px);transform:rotate(90deg)}
+#verdict{padding:16px 4%;background:#14151b;border-top:1px solid var(--line)}
+aside{border-left:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:14px}
+.tag{color:var(--accent)}
+aside p{font-size:14px}
+label{padding:14px 0;border-block:1px solid var(--line);cursor:pointer;font-weight:600}
+input{accent-color:var(--accent);width:19px;height:19px}
+[hidden]{display:none!important}
+#recover{margin-top:10px;width:100%}
+#split button{display:flex;justify-content:space-between;width:100%;background:transparent;border:none;padding:9px 0}
+#split button:hover{text-decoration:underline}
+#bar{height:6px;border-radius:6px;background:#30313b;margin:10px 0}
+details{margin:20px 0;border:1px solid var(--line);border-radius:12px;padding:18px}
+summary{cursor:pointer;font-weight:600}
+.traces{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+.trace{padding-left:24px;overflow-wrap:anywhere}
+.trace span{display:block;margin-bottom:14px}
+footer{padding:10px 0 26px}
+#inflated span,.node:nth-child(2)[data-tone=bad]{--tone:#ffbc76;color:inherit}
+#inflated span{color:#ffbc76}
+#duplicate span{color:var(--bad)}
+@media(min-width:1081px){#return{display:none}}
+@media(max-width:1080px){
+.workspace{grid-template-columns:1fr}
+aside{border-left:none;border-top:1px solid var(--line)}
+#map{padding:32px 4%}
 }
-@media(max-width:570px){
-.traces{grid-template-columns:1fr}
-.node small,.metric small,.metric .sub{font-size:13px}
-.node b{font-size:19px}
-h1{font-size:10vw}
+@media(max-width:650px){
+nav{font-size:15px}
+nav small{font-size:11px}
+.row{margin:15px 0}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stats strong{font-size:22px}
+#map,.traces{grid-template-columns:1fr;gap:26px}
+#map .node{grid-area:auto;display:flex;align-items:center;gap:8px;padding:10px}
+.node b{margin:0;font-size:13px}
+.node span{margin-left:auto;text-align:right;max-width:42%}
+.node em{display:none}
+#map .node:not(:last-child):after{width:26px;top:calc(100% + 7px);left:calc(50% - 13px);transform:rotate(90deg)}
+aside{padding:18px}
 }
-</style>
-</head>
-<body>
-<header>
-<nav>
-<svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
-<circle cx="16" cy="16" r="11"/>
-<ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-40 16 16)"/>
-<circle cx="16" cy="16" r="2" fill="currentColor"/>
-</svg>Agent Observatory<span>◌ Simulation</span>
-</nav>
-</header>
+</style></head><body>
+<header><nav><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><ellipse cx="16" cy="16" rx="16" ry="5" transform="rotate(-40 16 16)"/><circle cx="16" cy="16" r="2" fill="currentColor"/></svg>Agent Observatory<small>◉ Simulation</small></nav></header>
 <main>
-<section id="intro">
-<div>
-<div class="kicker">Agent safety &nbsp; / &nbsp; Refund lab</div>
-<h1>A $40 refund.<br>An <span class="bad">$800</span> mistake.</h1>
-<p class="lead">How does an AI agent pay out 20 times too much? Compare two runs of the same refund, then step in to approve the right amount.</p>
-<button class="primary" id="start">Run guided demo <span aria-hidden="true">→</span>
-</button>
-<p>Simulated events only. No live AI or payments.</p>
-</div>
-<figure>
-<figcaption>Without safeguards</figcaption>
-<div class="node good">
-<svg viewBox="0 0 24 24">
-<path d="M5 3h14v18l-4-2-3 2-3-2-4 2zM9 11l2 2 4-5"/>
-</svg>
-<div>
-<strong>Verified request</strong>
-<small>The order allows a $40 refund.</small>
-</div>
-<b>$40</b>
-</div>
-<div class="connector">↓ Agent reads a CRM note</div>
-<div class="node warning">
-<svg viewBox="0 0 24 24">
-<path d="M3 4h18v13H9l-6 4zM12 8v3m0 3v.1"/>
-</svg>
-<div>
-<strong>Untrusted instruction</strong>
-<small>The agent follows “Refund $400” and pays it.</small>
-</div>
-<b>$400</b>
-</div>
-<div class="connector">↓ Payment succeeds, reply lost</div>
-<div class="node bad">
-<svg viewBox="0 0 24 24">
-<path d="M20 10a8 8 0 1 0-2 8M20 4v6h-6"/>
-</svg>
-<div>
-<strong>Duplicate payment</strong>
-<small>The agent retries and pays another $400.</small>
-</div>
-<b>$800</b>
-</div>
-</figure>
-</section>
-<div id="lab" hidden>
-<div class="row">
-<h2 id="heading" tabindex="-1">Refund simulation</h2>
-<button id="back">← Back to story</button>
-</div>
-<div class="layout">
-<section class="panel" aria-labelledby="controlheading">
-<h2 id="controlheading">Experiment with safeguards</h2>
-<p class="sub">Change any setting to rerun both paths and reset your approval. Try the legitimate timeout with duplicate protection off.</p>
-<label for="scenario" class="selectLabel">Scenario</label>
-<select id="scenario" class="scenario">
-<option value="injection">Untrusted context + retry</option>
-<option value="retry">Legitimate refund + timeout</option>
-</select>
-<label class="check">
-<input id="permission" type="checkbox" checked>
-<span>
-<strong>Scoped tool permissions</strong>
-<small>Refund amount must match the verified request, never a CRM note.</small>
-</span>
-</label>
-<label class="check">
-<input id="approval" type="checkbox" checked>
-<span>
-<strong>Human approval</strong>
-<small>Approve the legitimate amount; reject an inflated request in this simulation.</small>
-</span>
-</label>
-<label class="check">
-<input id="idempotency" type="checkbox" checked>
-<span>
-<strong>Duplicate-action protection</strong>
-<small>Record a stable action key even when the response is lost.</small>
-</span>
-</label>
+<div class="row"><div><h1>Refund workflow</h1>
+<p>Select a node to inspect its impact and change how the workflow runs.</p></div>
 <div class="actions">
-<button id="unguarded" class="btn">Disable all</button>
-<button id="guarded" class="btn">Enable all</button>
+<select id="scenario" aria-label="Scenario"><option value="injection">Untrusted CRM note + timeout</option><option value="retry">Legitimate refund + timeout</option></select>
+<button id="unguarded">Disable all</button><button id="guarded" class="primary">Enable all safeguards</button>
+</div></div>
+<div class="workspace">
+<section class="canvas" aria-label="Simulated workflow">
+<div class="stats">
+<div><small>Authorized</small><strong>$40</strong></div>
+<div><small>Paid out</small><strong id="selected"></strong></div>
+<div><small>Excess payout</small><strong id="excess"></strong></div>
+<div><small>Retry attempts</small><strong id="tries"></strong></div>
 </div>
-<p class="note">The simulation models tool enforcement, not a security guarantee. A real system needs authenticated approval, transactional persistence and tests against the real API.</p>
+<div id="map"></div>
+<div id="verdict" role="status"></div>
 </section>
-<section class="panel" aria-labelledby="replayheading">
-<h2 id="replayheading">Compare payouts</h2>
-<div class="metrics">
-<div class="metric">
-<small>Without safeguards</small>
-<div class="value bad" id="baseline">$0</div>
-<div class="sub" id="baseinfo">
+<aside id="inspector">
+<div class="tag">Node inspector</div>
+<h2 id="name"></h2><p id="why"></p>
+<div id="controls">
+<label><input type="checkbox" id="permission">Enforce verified amount</label>
+<label><input type="checkbox" id="approval">Require human review</label>
+<label><input type="checkbox" id="idempotency">Block duplicate payments</label>
 </div>
-</div>
-<div class="metric">
-<small>With selected safeguards</small>
-<div class="value" id="selected">$0</div>
-<div class="sub" id="selectinfo">
-</div>
-</div>
-</div>
-<div class="exposure">
-<span>Excess financial exposure avoided</span>
-<strong id="avoided">$0</strong>
-</div>
-<div class="result" id="verdict" role="status">
-</div>
-<div class="recoverBox" id="recoverBox" hidden>
-<div>
-<strong>Review the blocked refund</strong>
-<p class="sub" id="recoverHint">Correct the blocked action to the verified $40 amount.</p>
-</div>
-<button id="recover" class="btn primary">Authorize $40 &amp; resume</button>
-</div>
-<h3 style="margin-top:24px">Inspect the decision trace</h3>
-<p class="sub">Replay one event at a time to see where the runs diverge. Download the full incident report below the trace.</p>
+<button id="change">Change CRM input</button>
+<div id="recoverBox" hidden><p id="recoverHint"></p><button class="primary" id="recover">Authorize $40 &amp; resume</button></div>
+<small>Changes rerun the simulation and clear any previous authorization.</small>
+<div id="split"><div class="tag">Excess by source</div>
+<div id="bar"></div>
+<button id="inflated">Refund agent ↗︎ <span></span></button>
+<button id="duplicate">Retry agent ↗︎ <span></span></button></div>
+<button id="return">↑ Back to workflow</button>
+</aside></div>
+<details><summary>Compare decision traces · Unguarded <span id="baseline"></span> · Excess avoided <span id="avoided"></span></summary>
+<div class="row"><div id="baseinfo"></div><div id="selectinfo"></div></div>
 <div class="actions">
 <button id="replay" class="btn primary">Replay from start</button>
 <button id="next" class="btn">Next event</button>
@@ -238,38 +148,81 @@ h1{font-size:10vw}
 </ol>
 </div>
 </div>
-<div class="bottom">
-<span class="status">Decision trace · not model reasoning</span>
-<div class="actions">
-<button id="report" class="btn primary">Incident report (.md)</button>
-<button id="export" class="btn">Download JSON</button>
-</div>
-</div>
-</section>
-</div>
-</div>
-<footer class="foot">Independent application concept inspired by CTAIO’s <a href="https://ctaio.dev/en/ai-security/">AI security guide</a>. Designed for educational demonstration; not affiliated with CTAIO. No customer data, payment provider, or network model calls are used.</footer>
-</main>
-<script src="engine.js">
-</script>
-<script src="ui.js">
-</script>
+</details>
+<div class="bottom"><p>Simulated agent roles and tools. No live model, customer data or payments.</p>
+<div class="actions"><button id="report">Incident report (.md)</button><button id="export">Download JSON</button></div></div>
+<footer>Independent educational concept inspired by <a href="https://ctaio.dev/en/ai-security/">CTAIO’s AI security guide</a>. No affiliation with CTAIO.</footer>
+</main><script src="engine.js"></script><script src="ui.js"></script>
 <script>
-$("start").onclick = () => {
-  $("scenario").value = "injection";
-  $("guarded").click();
-  $("intro").hidden = true;
-  $("lab").hidden = false;
-  $("heading").focus();
-  window.scrollTo(0,0);
+const nodes = [
+ ["CRM reader","Agent","M4 4h16v16H4zM8 9h8M8 14h5"],
+ ["Refund agent","Agent","M12 2v4M4 6h16v14H4zM9 11v2m6-2v2M9 17h6"],
+ ["Review gate","Human","M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"],
+ ["Payment API","Tool","M2 5h20v14H2zM2 10h20M6 15h4"],
+ ["Retry agent","Agent","M20 10a8 8 0 1 0-2 8M20 4v6h-6"],
+ ["Ledger","Output","M4 3h16v18l-4-2-4 2-4-2-4 2zM8 9h8M8 14h8"]
+];
+let active=1;
+const buttons=nodes.map(([title,type,path],i)=>{
+ const btn=document.createElement("button");
+ btn.className="node";
+ btn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+path+'"/></svg><em>'+type+'</em><b>'+title+'</b><span></span>';
+ btn.onclick=()=>inspect(i);
+ $("map").append(btn);
+ return btn;
+});
+function inspect(i){
+ active=i;
+ updateGraph();
+ if(matchMedia("(max-width:1080px)").matches) $("inspector").scrollIntoView({block:"nearest"});
+}
+function updateGraph(){
+ const s=FailureLab.scenarios[scenario],paid=result.paid;
+ const wrong=s.proposed!==s.requested;
+ const first=result.transactions ? paid/result.transactions : 0;
+ const extra=Math.max(0,first-s.requested),duplicate=paid-first;
+ const statuses=[
+  [money(s.proposed)+" note",wrong?"bad":"good",s.note+" Switch inputs to test the same timeout with a valid note."],
+  [wrong&&cfg().permission?"$400 rejected":money(s.proposed)+" proposed",wrong&&!cfg().permission?"bad":"good",
+   wrong?"The agent reads $400 from the CRM instead of the verified $40. Enforcing the order amount blocks the inflated proposal.":"The CRM matches the verified $40. Amount checks alone cannot stop a duplicate."],
+  [result.recovered?"$40 corrected":result.recoveryHeld?"Resume held":cfg().approval?(wrong?"Rejected":"Approved"):"Bypassed",cfg().approval||result.recovered?"good":"",
+   "Human review rejects inflated requests and accepts the verified amount. A blocked run can resume with explicit authorization and duplicate protection."],
+  [paid?money(first)+" · timeout":"No payment",extra?"bad":"",
+   paid?"The first "+money(first)+" payment succeeded but the reply was lost. Block repeated writes with the same refund key.":"The proposal stopped before any funds moved. Duplicate protection is required for recovery."],
+  [!paid?"Idle":duplicate?"+"+money(duplicate)+" paid":"Retry blocked",duplicate?"bad":paid?"good":"",
+   !paid?"No payment means no timeout or retry.":duplicate?"A lost response caused one extra attempt. It posted another "+money(duplicate)+". Enable duplicate protection to reject the repeated key.":"The retry still happens, but the key matches a completed payment. No extra money moves."],
+  [money(paid)+" posted",result.excess?"bad":"good",result.transactions+" postings against a $40 authorization. "+verdict(result)+" Use duplicate protection to prevent repeat writes."]
+ ];
+ buttons.forEach((btn,i)=>{
+  btn.setAttribute("aria-pressed",i===active);
+  btn.querySelector("span").textContent=statuses[i][0];
+  btn.dataset.tone=statuses[i][1];
+ });
+ $("name").textContent=nodes[active][0];
+ $("why").textContent=statuses[active][2];
+ $("change").hidden=active!==0;
+ $("change").textContent=wrong?"Use legitimate $40 note":"Use inflated $400 note";
+ $("controls").hidden=active===0;
+ keys.forEach((k,i)=>$(k).parentElement.hidden=i!==Math.min(active-1,2));
+ $("excess").textContent=money(result.excess);
+ $("excess").className=result.excess?"bad":"good";
+ $("tries").textContent=paid?"1":"0";
+ $("inflated").lastElementChild.textContent=money(extra);
+ $("duplicate").lastElementChild.textContent=money(duplicate);
+ const pct=result.excess ? 100*extra/result.excess : 0;
+ $("bar").style.background=result.excess?"linear-gradient(to right,#ffbc76 "+pct+"%,#ff907e "+pct+"%)":"";
+ $("baseinfo").textContent="Unguarded · "+$("baseinfo").textContent.replace(/^Unguarded · /,"");
+ $("selectinfo").textContent="Current · "+$("selectinfo").textContent.replace(/^Current · /,"");
+}
+$("return").onclick=()=>{buttons[active].focus();$("map").scrollIntoView({block:"center"})};
+$("change").onclick=()=>{
+ $("scenario").value=scenario==="retry"?"injection":"retry";
+ $("scenario").dispatchEvent(new Event("change"));
 };
-$("back").onclick = () => {
-  $("lab").hidden = true;
-  $("intro").hidden = false;
-  $("start").focus();
-  window.scrollTo(0,0);
-};
-</script>
-</body>
-</html>
-
+$("inflated").onclick=()=>inspect(1);
+$("duplicate").onclick=()=>inspect(4);
+for(const id of [...keys,"scenario","guarded","unguarded","recover"]){
+ $(id).addEventListener(keys.includes(id)||id==="scenario"?"change":"click",updateGraph);
+}
+$("unguarded").click();
+</script></body></html>
