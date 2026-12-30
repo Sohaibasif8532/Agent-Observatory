@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="72" viewBox="0 0 880 72" role="img" aria-label="Follow the retry">
+<style>text{fill:#16252c}.edge{stroke:#b1bfc2}@media(prefers-color-scheme:dark){text{fill:#f3f4ec}.edge{stroke:#46575e}}</style>
+<path class="edge" fill="none" d="M6 36H153l12 12h20M874 36H727l-12 12h-20"/>
+<circle cx="46" cy="36" r="26" fill="#10191F"/>
+<g transform="translate(46 36)" fill="none" stroke="#ff806d" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-14 10h10V0h9v-10h9M8 -15l6 5-6 5"/>
+</g>
+<text x="440" y="46" font-family="Arial,sans-serif" font-weight="700" font-size="36" text-anchor="middle">Follow the retry</text>
+<text x="830" y="44" font-family="monospace" font-size="22" text-anchor="middle">01</text></svg>

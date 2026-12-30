@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="72" viewBox="0 0 880 72" role="img" aria-label="Pay once, then verify">
+<style>text{fill:#16252c}.edge{stroke:#b1bfc2}@media(prefers-color-scheme:dark){text{fill:#f3f4ec}.edge{stroke:#46575e}}</style>
+<path class="edge" fill="none" d="M6 36H153l12 12h20M874 36H727l-12 12h-20"/>
+<circle cx="46" cy="36" r="26" fill="#10191F"/>
+<g transform="translate(46 36)" fill="none" stroke="#f3f4ec" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+<path d="M-10 -14h20v28l-5 -4-5 4-5 -4-5 4zM-5 -2l4 4 6 -7"/>
+</g>
+<text x="440" y="46" font-family="Arial,sans-serif" font-weight="700" font-size="36" text-anchor="middle">Pay once, then verify</text>
+<text x="830" y="44" font-family="monospace" font-size="22" text-anchor="middle">03</text></svg>
